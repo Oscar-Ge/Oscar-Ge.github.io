@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="LTL-UI 去重后案例人工复核：前后截图、LTL 证据、独立标注与导入导出。">
+  <link rel="icon" href="data:,">
+  <title>LTL-UI · Focus / Transcript / AI Review</title>
+  <link rel="stylesheet" href="reference.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#case-detail">跳到案例详情</a>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">LTL-UI · 31 websites · nonduplicate review</p>
+      <h1>LTL 案例 · Focus、Transcript 与 AI 标记</h1>
+      <p class="provenance" id="scope">正在读取已有 LTL 标注与截图…</p>
+      <p class="scope-note">按已有 Duplicate 标签过滤；两批数据保留独立 ID，未重新跨集合去重。人工复核从未标注开始。</p>
+    </div>
+    <div class="top-actions">
+      <a href="ai-labels.csv" download>原标记与原因</a>
+      <a href="native-summary.csv" download>原生回放进度</a>
+      <a href="progress.md">进度与问题</a>
+      <button type="button" id="import">导入标注</button>
+      <button type="button" id="export" disabled>导出 JSONL</button>
+      <input class="sr-only" type="file" accept="application/json,.json,.jsonl" id="review-file" aria-label="选择标注文件">
+    </div>
+  </header>
+  <main id="review"><p class="empty" role="status">正在加载案例…</p></main>
+  <footer>
+    <a href="../ltl-ui-combined-error-review/">原始 LTL 合集及标注来源</a> ·
+    <a href="../taskaudit-31-site-three-stage-action-error-review/">TaskAudit 参考页面</a> ·
+    标注保存在当前浏览器，使用导出保存或转移。
+  </footer>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
