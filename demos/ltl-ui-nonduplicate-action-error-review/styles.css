@@ -30,6 +30,8 @@ audio { width: 100%; margin-top: 10px; }
 .ai-annotation { border-left: 4px solid var(--blue); }
 .ai-annotation h4 { margin: 14px 0 5px; }
 .native-evidence { border-left: 4px solid var(--green); }
+.speech-context ol { padding-left: 24px; }
+.speech-context h5 { margin: 12px 0 5px; font-size: 13px; }
 .legacy-evidence { border-left: 4px solid var(--line); }
 .transcript-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .content, .transcript-grid > section, .review-shell { min-width: 0; }

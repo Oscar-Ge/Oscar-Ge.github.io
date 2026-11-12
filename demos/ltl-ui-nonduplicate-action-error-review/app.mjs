@@ -1,5 +1,5 @@
 import {DECISIONS, SOURCE_LABELS, REVIEW_SCHEMA, selectCases, filterCases, normalizeReview, countReviews, exportRows, parseReviews, mergeOriginalEvidence} from './model.mjs';
-import {annotationHtml, nativeHtml} from './presentation.mjs';
+import {annotationHtml, nativeHtml, speechLines} from './presentation.mjs';
 
 const APP = document.querySelector('#review');
 const STORAGE_KEY = 'ltl-ui-nonduplicate-manual-reviews-v1';
@@ -83,18 +83,22 @@ function evidenceHtml(row) {
 }
 
 function speechPanel(title, text) {
-  const content = Array.isArray(text) ? (text.length ? text.join('\n') : '本次未采到非空 transcript；不能据此判断页面没有播报。') : '尚无此阶段的 screen reader transcript。';
+  const content = speechLines(text).join('\n') || '此阶段窗口为空；请结合本条记录的其他播报窗口。';
   return '<section><h4>' + title + '</h4><pre class="transcript">' + escapeHtml(content) + '</pre></section>';
 }
 
 function replayHtml(row) {
   const supplement = evidenceSupplement[row.id];
-  const entries = supplement?.replayEvidence || [];
-  if (!entries.length) return '<section class="analysis-card"><h3>Screen reader transcript</h3><p>当前索引尚未提供本案例的读屏 transcript；正在核查已有归档与补充重放。</p><p>' + (supplement?.replayInputStatus === 'available' ? '已恢复动作前缀，等待核查或补充重放。' : '尚未恢复可验证的原始动作前缀。') + '</p><p class="evidence-meta">缺失记录不表示屏幕阅读器没有播报。</p></section>';
+  const hasSpeech = entry => speechLines(entry.beforeSpeech).length || speechLines(entry.afterSpeech).length || speechLines(entry.contextSpeech).length || speechLines(entry.sessionSpeech).length;
+  const recorded = supplement?.replayEvidence || [];
+  const entries = recorded.filter(hasSpeech);
+  if (!entries.length) return speechLines(supplement?.native?.speech).length ? '' : '<section class="analysis-card"><h3>Screen reader transcript</h3><p>现有归档中未找到本案例的非空读屏文字。</p><p class="evidence-meta">' + (supplement?.native?.status === 'NOT_RUN' ? '当前原生回放尚未运行。' : '') + '缺失记录不表示屏幕阅读器没有播报。</p></section>';
   return entries.map(entry => '<section class="analysis-card legacy-evidence"><h3>旧补充 Orca 重放 · ' + escapeHtml(entry.recordedAt || '') + '</h3>'
     + '<p><strong>' + escapeHtml(entry.status) + '</strong> · ' + escapeHtml(entry.matchDescription || '状态匹配程度未确认') + '</p>'
     + '<p class="evidence-meta">原始历史运行未采集读屏；这是旧 CDP / 焦点修复路径的补充文字，不能替代当前原生轨迹验证。选取已有可用记录中的一次。' + escapeHtml(entry.limitation || '') + '</p>'
-    + '<div class="transcript-grid">' + speechPanel('动作前 transcript', entry.beforeSpeech) + speechPanel('目标动作后 transcript', entry.afterSpeech) + '</div>'
+    + (speechLines(entry.contextSpeech).length ? speechPanel('目标动作前的最近播报 · 旧补充上下文', entry.contextSpeech) + '<p class="evidence-meta">来自同次旧补充重放的目标前采集记录，未逐动作关联。</p>' : '')
+    + (speechLines(entry.sessionSpeech).length ? speechPanel('同次采集最近 5 条播报 · 时间归属未确定', entry.sessionSpeech) + '<p class="evidence-meta">此记录未提供目标按键时间分界；这些文字可能包含启动、前缀或后续播报，不作为目标动作已执行的证据。</p>' : '')
+    + '<div class="transcript-grid">' + (speechLines(entry.beforeSpeech).length ? speechPanel('动作前 transcript', entry.beforeSpeech) : '') + speechPanel('目标动作后 transcript', entry.afterSpeech) + '</div>'
     + '<div class="transcript-grid"><section><h4>重放动作前 focus</h4><pre class="transcript">' + json(entry.beforeFocus || null) + '</pre></section><section><h4>重放动作后 focus</h4><pre class="transcript">' + json(entry.afterFocus || null) + '</pre></section></div>'
     + (entry.beforeImage && entry.afterImage ? '<div class="replay-images"><a href="' + escapeHtml(entry.beforeImage) + '" target="_blank" rel="noopener">重放动作前截图 ↗</a> · <a href="' + escapeHtml(entry.afterImage) + '" target="_blank" rel="noopener">重放动作后截图 ↗</a></div>' : '')
     + (entry.details ? '<details><summary>状态匹配与重建记录</summary><pre class="transcript">' + json(entry.details) + '</pre></details>' : '') + '</section>').join('');
@@ -170,7 +174,7 @@ function applyFilters() {
   filtered = filterCases(cases, filters, reviews).filter(row => {
     if (filters.native && evidenceSupplement[row.id]?.native?.status !== filters.native) return false;
     const entries = evidenceSupplement[row.id]?.replayEvidence || [];
-    const transcript = entries.some(entry => entry.beforeSpeech?.length || entry.afterSpeech?.length);
+    const transcript = entries.some(entry => speechLines(entry.beforeSpeech).length || speechLines(entry.afterSpeech).length || speechLines(entry.contextSpeech).length || speechLines(entry.sessionSpeech).length);
     return !filters.capture || (filters.capture === 'transcript' ? transcript : filters.capture === 'completed' ? entries.some(entry => entry.harnessSuccessful === true) : filters.capture === 'attempted' ? entries.length > 0 : !transcript);
   });
   render();
@@ -220,7 +224,7 @@ async function start() {
   const coverage = document.createElement('p');
   coverage.className = 'scope-note';
   const summary = evidenceData.summary;
-  coverage.textContent = '原始前后 focus：' + summary.casesWithFocusPair + '/' + cases.length + '。当前原生：31 条完成且有文字，29 匹配 / 2 偏离 / 462 未运行。旧补充流程：' + summary.casesWithSuccessfulHarness + ' 条完成，' + summary.casesWithTranscript + ' 条有文字。两类统计分开；完成不等于 TP/FP 已确认。';
+  coverage.textContent = '原始前后 focus：' + summary.casesWithFocusPair + '/' + cases.length + '。当前原生：31 条完成且有文字，29 匹配 / 2 偏离 / 462 未运行。旧补充流程：' + summary.casesWithSuccessfulHarness + ' 条完成，' + summary.casesWithTranscript + ' 条有采集文字（含前序或同次采集上下文）。两类统计分开；有文字或完成不等于目标动作复现或 TP/FP 已确认。';
   document.querySelector('#scope').after(coverage);
   document.querySelector('#export').disabled = false;
   document.querySelector('#export').addEventListener('click', exportReviews);
