@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-01T18:26:33.770Z",
-  "localDate": "2026-11-01",
+  "checkedAt": "2026-12-02T11:49:51.802Z",
+  "localDate": "2026-12-02",
   "timezone": "America/New_York",
   "bookId": "d6",
-  "month": "2026-11",
+  "month": "2026-12",
   "ruleEnabled": true,
   "startMonth": "2026-11",
   "amountCents": 212500,
   "addedMonths": [
-    "2026-11"
+    "2026-12"
   ],
-  "revisionBefore": 1,
-  "revisionAfter": 2,
+  "revisionBefore": 2,
+  "revisionAfter": 3,
   "monthlyEntryFound": true,
   "monthlyEntryDeleted": false,
   "status": "verified",
-  "runId": "41336598650"
+  "runId": "46874985619"
 }
