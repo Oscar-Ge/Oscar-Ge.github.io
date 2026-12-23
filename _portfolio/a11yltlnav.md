@@ -1,5 +1,5 @@
 ---
-title: "A11yLTLNav: Automatic Detection of Accessibility Navigation Failures"
+title: "Haldir: Auditing Accessible Navigation with Temporal Logic"
 collection: portfolio
 project_type: research
 visual: a11yltlnav
@@ -13,7 +13,7 @@ Accessibility · Human–Computer Interaction
 **University of Utah** · May – Sep 2026<br>
 Advisors: Dr. Yue Jiang and Dr. Ben Greenman
 
-I developed A11yLTLNav, a property-based checker for accessibility navigation failures encountered by blind and low-vision users interacting with generated interfaces.
+I developed Haldir, a property-based checker for accessibility navigation failures encountered by blind and low-vision users interacting with generated interfaces.
 
 ## My contributions
 
@@ -21,6 +21,6 @@ I developed A11yLTLNav, a property-based checker for accessibility navigation fa
 - Built a comparison web agent that detected accessibility failures through screen-reader feedback and keyboard-only interaction.
 - Evaluated the checker on 31 generated websites; human reviewers confirmed 274 of 309 reports (88.7% precision).
 
-[arXiv](https://arxiv.org/abs/2609.17959) · [Project Page](/a11yltlnav/)
+[Paper (PDF)](/files/Haldir.pdf) · [arXiv](https://arxiv.org/abs/2609.17959) · [Project Page](/a11yltlnav/)
 
 [← Research](/research/) · [More Projects →](/portfolio/)

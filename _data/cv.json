@@ -63,11 +63,11 @@
   ],
   "publications": [
     {
-      "name": "A11yLTLNav: Automatic Detection of Accessibility Navigation Failures",
-      "publisher": "arXiv; under review at CHI 2027",
+      "name": "Haldir: Auditing Accessible Navigation with Temporal Logic",
+      "publisher": "CHI 2027 (accepted)",
       "releaseDate": "2026-09-16",
-      "website": "https://arxiv.org/abs/2609.17959",
-      "authorRole": "First author"
+      "website": "https://oscar-ge.github.io/files/Haldir.pdf",
+      "authorRole": "Co-first author"
     }
   ]
 }

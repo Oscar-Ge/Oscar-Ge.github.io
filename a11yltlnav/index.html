@@ -4,21 +4,24 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>A11yLTLNav: Automatic Detection of Accessibility Navigation Failures</title>
-<meta content="A11yLTLNav detects accessibility navigation failures through keyboard exploration and temporal-property monitoring." name="description"/>
-<meta content="A11yLTLNav: Automatic Detection of Accessibility Navigation Failures" property="og:title"/>
+<title>Haldir: Auditing Accessible Navigation with Temporal Logic</title>
+<meta content="Haldir detects accessibility navigation failures through keyboard exploration and temporal-property monitoring." name="description"/>
+<meta content="Haldir: Auditing Accessible Navigation with Temporal Logic" property="og:title"/>
 <meta content="Finding accessibility failures that appear as people navigate a website." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://oscar-ge.github.io/a11yltlnav/" property="og:url"/>
 <meta content="https://oscar-ge.github.io/images/publications/a11yltlnav-focus-failure.png" property="og:image"/>
 <meta content="Figure 2: Add to List opens a dialog while keyboard focus stays on the trigger." property="og:image:alt"/>
-<meta content="A11yLTLNav: Automatic Detection of Accessibility Navigation Failures" name="citation_title"/>
+<meta content="Haldir: Auditing Accessible Navigation with Temporal Logic" name="citation_title"/>
 <meta content="Ge, Chenming" name="citation_author"/>
 <meta content="Peng, Kewen" name="citation_author"/>
 <meta content="Shi, Chengyang" name="citation_author"/>
 <meta content="Greenman, Ben" name="citation_author"/>
 <meta content="Jiang, Yue" name="citation_author"/>
-<meta content="2026/09/16" name="citation_publication_date"/>
+<meta content="2027" name="citation_publication_date"/>
+<meta content="CHI Conference on Human Factors in Computing Systems" name="citation_conference_title"/>
+<meta content="10.1145/3856830.3876114" name="citation_doi"/>
+<meta content="https://oscar-ge.github.io/files/Haldir.pdf" name="citation_pdf_url"/>
 <link href="https://oscar-ge.github.io/a11yltlnav/" rel="canonical"/>
 <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet"/>
 <link href="static/css/bulma.min.css" rel="stylesheet"/>
@@ -35,11 +38,11 @@
 <div class="container is-max-desktop">
 <div class="columns is-centered">
 <div class="column has-text-centered">
-<h1 class="title is-1 publication-title">A11yLTLNav: Automatic Detection of Accessibility Navigation Failures</h1>
+<h1 class="title is-1 publication-title">Haldir: Auditing Accessible Navigation with Temporal Logic</h1>
 <div class="is-size-5 publication-authors">
-<span class="author-block"><a href="https://oscar-ge.github.io/">Chenming Ge</a><sup>1</sup>,</span>
-<span class="author-block"><a href="https://astridreadygo.github.io/">Kewen Peng</a><sup>2</sup>,</span>
-<span class="author-block"><a href="https://shokuhoumisak1.github.io/">Chengyang Shi</a><sup>1</sup>,</span>
+<span class="author-block"><a href="https://oscar-ge.github.io/">Chenming Ge</a><sup>1*</sup>,</span>
+<span class="author-block"><a href="https://astridreadygo.github.io/">Kewen Peng</a><sup>2*</sup>,</span>
+<span class="author-block"><a href="https://shokuhoumisak1.github.io/">Chengyang Shi</a><sup>1*</sup>,</span>
 <span class="author-block"><a href="https://users.cs.utah.edu/~blg/">Ben Greenman</a><sup>2</sup>,</span>
 <span class="author-block"><a href="https://yuejiang-nj.github.io/">Yue Jiang</a><sup>2</sup></span>
 </div>
@@ -47,8 +50,10 @@
 <span class="author-block"><sup>1</sup>University of Michigan</span>
 <span class="author-block"><sup>2</sup>University of Utah</span>
 </div>
-<p class="publication-status">arXiv preprint, 2026 · Under review at CHI 2027</p>
+<p><small>* Equal contribution</small></p>
+<p class="publication-status">Accepted to CHI 2027</p>
 <div class="publication-links">
+<span class="link-block"><a class="button is-normal is-rounded is-dark" href="/files/Haldir.pdf"><span>Paper (PDF)</span></a></span>
 <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="https://arxiv.org/abs/2609.17959"><span>arXiv</span></a></span><span class="link-block"><a class="button is-normal is-rounded is-dark" href="#video"><span>Video</span></a></span>
 <span class="link-block"><a class="button is-normal is-rounded is-dark" href="#examples"><span>Demos</span></a></span>
 </div>
@@ -60,34 +65,34 @@
 <section aria-label="Focus-management failure from the paper" class="hero paper-teaser">
 <div class="container is-max-desktop">
 <figure class="paper-example-figure">
-<a aria-label="Enlarge Figure 2 from the A11yLTLNav paper" href="/images/publications/a11yltlnav-focus-failure.png">
+<a aria-label="Enlarge Figure 2 from the Haldir paper" href="/images/publications/a11yltlnav-focus-failure.png">
 <img alt="Pressing Enter on Add to List opens a dialog, but keyboard focus stays on the trigger instead of entering the dialog. The temporal property detects this focus-management failure." height="580" src="/images/publications/a11yltlnav-focus-failure.png" width="998"/>
 </a>
-<figcaption>Opening the dialog leaves focus on its trigger. Figure 2. <a href="https://arxiv.org/pdf/2609.17959#page=11">Paper</a> · <a href="/images/publications/a11yltlnav-focus-failure.png">Enlarge</a></figcaption>
+<figcaption>Opening the dialog leaves focus on its trigger. Figure 2. <a href="/files/Haldir.pdf#page=7">Paper</a> · <a href="/images/publications/a11yltlnav-focus-failure.png">Enlarge</a></figcaption>
 </figure>
 </div>
 </section><section aria-labelledby="abstract-title" class="section compact-section" id="abstract">
 <div class="container is-max-desktop reading-width">
 <h2 class="title is-3" id="abstract-title">Abstract</h2>
 <div class="content">
-<p>For blind and low-vision (BLV) screen-reader users, a website that appears accessible in a static snapshot can become difficult or impossible to navigate once interaction begins. Yet, most automated accessibility checkers miss failures involving focus, interface state, and accessible feedback across interactions. We present A11yLTLNav, a property-based approach for automatically detecting accessibility navigation failures. Through a structured review of prior research, we organize accessibility navigation failures into a failure taxonomy and formalize a browser-observable subset as executable Linear Temporal Logic properties over action-state traces. A11yLTLNav combines random keyboard exploration with runtime property monitoring to detect these failures during interactions. We evaluate A11yLTLNav on 31 generated websites based on real-world websites and tasks. It reported 309 accessibility failures, of which 274 were confirmed, achieving 88.7% precision and identifying more confirmed failures than the comparison checkers. Our results show that A11yLTLNav transforms accessibility knowledge into reusable checks of interface behavior over time.</p>
+<p>For blind and low-vision screen-reader users, a website that appears accessible in a static snapshot can become difficult or impossible to navigate once interaction begins. Yet, most automated accessibility checkers miss failures involving focus, interface state, and accessible feedback across interactions. We present Haldir, a property-based approach for automatically detecting accessibility navigation failures. Through a structured review of prior research, we organize accessibility navigation failures into a taxonomy and formalize a browser-observable subset as 30 executable Linear Temporal Logic properties over action-state traces. Haldir combines random keyboard exploration with runtime monitoring to detect these failures during interactions. We evaluate Haldir on 31 generated websites based on real-world websites and tasks. It reported 309 accessibility failures, of which 274 were confirmed, achieving 88.7% precision and identifying more confirmed failures than the comparison checkers. Our results show that Haldir transforms accessibility knowledge into reusable and reliable checks of interface behavior over time.</p>
 </div>
 </div>
 </section><section aria-labelledby="video-title" class="section" id="video">
 <div class="container is-max-desktop">
 <h2 class="title is-3" id="video-title">Video</h2>
 <figure class="presentation-figure">
-<video aria-describedby="project-video-caption" aria-label="A11yLTLNav project video" controls="" height="1080" id="project-video" playsinline="" poster="assets/video-poster.jpg" preload="metadata" width="1920">
+<video aria-describedby="project-video-caption" aria-label="Haldir project video" controls="" height="1080" id="project-video" playsinline="" poster="assets/video-poster.jpg" preload="metadata" width="1920">
 <source src="assets/a11yltlnav-video.mp4" type="video/mp4"/>
 <a href="assets/a11yltlnav-video.mp4">Open the project video.</a>
 </video>
-<figcaption id="project-video-caption">A11yLTLNav project video · 4 min 59 s · <a href="assets/a11yltlnav-video.mp4">Open video</a></figcaption>
+<figcaption id="project-video-caption">Haldir project video · 4 min 59 s · <a href="assets/a11yltlnav-video.mp4">Open video</a></figcaption>
 </figure>
 </div>
 </section>
 <section class="section" id="method">
 <div class="container is-max-desktop">
-<h2 class="title is-3">Method</h2><p class="method-intro">A11yLTLNav combines keyboard exploration, accessibility-state extraction, and runtime monitoring of temporal properties. Each reported violation records the triggering action and the observed state.</p>
+<h2 class="title is-3">Method</h2><p class="method-intro">Haldir combines keyboard exploration, accessibility-state extraction, and runtime monitoring of temporal properties. Each reported violation records the triggering action and the observed state.</p>
 <figure class="method-figure">
 <a aria-label="Open the paper's system overview at full size" href="static/images/system-overview.png"><img alt="The checker selects a keyboard action, observes the resulting accessibility state, and checks temporal rules. A violation produces a failure log. The cycle repeats." height="564" loading="lazy" src="static/images/system-overview.png" width="2038"/></a>
 <figcaption>System overview. <a href="static/images/system-overview.png">Figure 1 · Enlarge</a></figcaption>
@@ -105,7 +110,7 @@
 <summary>Temporal properties</summary>
 <p><strong>G</strong> means “every time”; <strong>X</strong> means “in the next checked state”; <strong>d</strong> is the dialog. The checker observes the relevant state after the interaction settles.</p>
 <p><strong>Linear Temporal Logic (LTL)</strong> expresses rules about action sequences. <strong>Random testing</strong> tries varied sequences of available keyboard actions against those fixed rules. Each failure report records the interaction and resulting state.</p>
-<p>Exploration does not guarantee that every failure will be found. <a href="https://arxiv.org/html/2609.17959v1#S4">Read the method.</a></p>
+<p>Exploration does not guarantee that every failure will be found. <a href="/files/Haldir.pdf#page=6">Read the method.</a></p>
 </details>
 </div>
 </div>
@@ -141,7 +146,7 @@
 </div>
 <p class="replay-status" id="excerpt-status" role="status">00:03 · Focus stays outside. 01:47 · Escape does not close the player.</p>
 <figure class="example-figure">
-<video aria-describedby="checker-caption" aria-label="A11yLTLNav checker exploration replay" controls="" id="checker-replay" playsinline="" poster="/demos/blv-ap-task-gallery/assets/ltl-ap-m1-05-witness.jpeg" preload="metadata">
+<video aria-describedby="checker-caption" aria-label="Haldir checker exploration replay" controls="" id="checker-replay" playsinline="" poster="/demos/blv-ap-task-gallery/assets/ltl-ap-m1-05-witness.jpeg" preload="metadata">
 <source src="/demos/blv-ap-task-gallery/assets/ltl-nfl-full-replay.mp4" type="video/mp4"/>
 <track default="" kind="captions" label="Key events" src="checker-events.vtt" srclang="en"/>
 <a href="/demos/blv-ap-task-gallery/assets/ltl-nfl-full-replay.mp4">Open the checker replay.</a>
@@ -198,11 +203,11 @@
 <tr><th scope="row">Axe<span class="checker-kind">Static</span></th><td class="has-text-right">18</td><td class="has-text-right confirmed-column">17</td><td class="has-text-right">1</td><td class="has-text-right"><strong>94.4%</strong></td></tr>
 <tr><th scope="row">WAVE<span class="checker-kind">Static</span></th><td class="has-text-right">68</td><td class="has-text-right confirmed-column">34</td><td class="has-text-right">34</td><td class="has-text-right">50.0%</td></tr>
 <tr><th scope="row">Adapted TaskAudit<span class="checker-kind">Agentic</span></th><td class="has-text-right">276</td><td class="has-text-right confirmed-column">158</td><td class="has-text-right">118</td><td class="has-text-right">57.2%</td></tr>
-<tr class="our-results"><th scope="row">A11yLTLNav<span class="checker-kind">Run 1</span></th><td class="has-text-right">309</td><td class="has-text-right confirmed-column"><strong>274</strong></td><td class="has-text-right">35</td><td class="has-text-right">88.7%</td></tr>
+<tr class="our-results"><th scope="row">Haldir<span class="checker-kind">Run 1</span></th><td class="has-text-right">309</td><td class="has-text-right confirmed-column"><strong>274</strong></td><td class="has-text-right">35</td><td class="has-text-right">88.7%</td></tr>
 </tbody>
 </table>
 </div>
-<p class="demo-note" id="evaluation-note">Confirmed errors were verified by human reviewers. Static checkers scanned the first page only; counts include findings relevant to blind and low-vision users. <a href="https://arxiv.org/html/2609.17959v1#S6">Paper · Table 4</a></p>
+<p class="demo-note" id="evaluation-note">Confirmed errors were verified by human reviewers. Static checkers scanned the first page only; counts include findings relevant to blind and low-vision users. <a href="/files/Haldir.pdf#page=10">Paper · Table 4</a></p>
 </div>
 </div>
 </section>

@@ -9,6 +9,6 @@ a11yltlnav:
   image: /images/publications/a11yltlnav-focus-failure.png
   width: 998
   height: 580
-  alt: 'Figure 2 from the A11yLTLNav paper: pressing Enter on Add to List opens a dialog, but keyboard focus stays on the trigger instead of entering the dialog.'
-  caption: 'A focus-management failure: opening a dialog leaves focus on the trigger. Detail from Figure 2 of the arXiv paper.'
-  source: https://arxiv.org/pdf/2609.17959#page=11
+  alt: 'Figure 2 from the Haldir paper: pressing Enter on Add to List opens a dialog, but keyboard focus stays on the trigger instead of entering the dialog.'
+  caption: 'A focus-management failure: opening a dialog leaves focus on the trigger. Detail from Figure 2 of the paper.'
+  source: /files/Haldir.pdf#page=7

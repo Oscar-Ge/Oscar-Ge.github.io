@@ -19,27 +19,27 @@ My research explored how interaction feedback could improve AI-generated interfa
 
 ## Research Interests
 
-Human–Computer Interaction (HCI), Generative UI, Computer-use Agents, and Human–AI Interaction.
+Human–Computer Interaction (HCI), Generative UI, Computer-use Agents, Human–AI Interaction, and Accessibility.
 
 ## Selected Publications
 
 {% assign ordered_publications = site.publications | sort: 'publication_order' %}
 {% for post in ordered_publications %}
-  {% if post.category == 'preprints' %}
+  {% if post.category == 'conferences' or post.category == 'preprints' %}
     {% include publication-card.html publication=post %}
   {% endif %}
 {% endfor %}
 
 ## Research Experience
 
-### [A11yLTLNav: Automatic Detection of Accessibility Navigation Failures](/portfolio/a11yltlnav/)
+### [Haldir: Auditing Accessible Navigation with Temporal Logic](/portfolio/a11yltlnav/)
 
 **Research Assistant, University of Utah** · May – Sep 2026<br>
 Advisors: Dr. Yue Jiang and Dr. Ben Greenman
 
-I developed A11yLTLNav, a property-based checker for accessibility navigation failures encountered by blind and low-vision users interacting with generated interfaces.
+I developed Haldir, a property-based checker for accessibility navigation failures encountered by blind and low-vision users interacting with generated interfaces.
 
-[arXiv](https://arxiv.org/abs/2609.17959) · [Project Page](/a11yltlnav/)
+[Paper (PDF)](/files/Haldir.pdf) · [arXiv](https://arxiv.org/abs/2609.17959) · [Project Page](/a11yltlnav/)
 
 ### [RELIEF: Revision-Based Learning from Interactive Experience and Feedback](/portfolio/generative-ui/)
 
