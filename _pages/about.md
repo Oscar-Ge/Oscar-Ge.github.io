@@ -9,7 +9,7 @@ redirect_from:
 
 I am an undergraduate at the **University of Michigan** and **Shanghai Jiao Tong University**, studying Computer Science and Electronic and Computer Engineering.
 
-My research explores how people and web agents interact with AI-generated interfaces. At the University of Utah, I worked with **Dr. Yue Jiang** and **Dr. Ben Greenman** on **[Haldir](/a11yltlnav/)**, a tool that detects navigation barriers for blind and low-vision users. At Purdue University, I worked with **Dr. Jason Wu** on **RELIEF**, using interaction traces and user feedback to improve AI-generated interfaces. I also worked with **Prof. Honglak Lee** at the University of Michigan on helping web agents adapt to evolving websites.
+My research explored how interaction feedback could improve AI-generated interfaces and support people and web agents. At the University of Utah, I worked with **Dr. Yue Jiang and Dr. Ben Greenman** on detecting accessibility navigation failures. I also worked with **Dr. Jason Wu** at Purdue University on using interaction traces and feedback to improve generative UIs, contributing to **RELIEF**, and with **Prof. Honglak Lee** at the University of Michigan on adapting web agents to evolving websites.
 
 <aside class="phd-notice" role="note" aria-label="Fall 2027 PhD opportunities">
   <p><strong>I am seeking PhD opportunities starting in Fall 2027</strong> in <strong>Human–Computer Interaction (HCI), Human–AI Interaction, and Generative UI (GenUI)</strong>. If you are recruiting PhD students or see a potential research fit, I would love to connect—please <a href="mailto:gecm@umich.edu">get in touch</a>.</p>
