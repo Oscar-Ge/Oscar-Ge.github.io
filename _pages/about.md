@@ -13,7 +13,7 @@ I am an undergraduate at the **University of Michigan** and **Shanghai Jiao Tong
   <p><strong>I am seeking PhD opportunities starting in Fall 2027</strong> in <strong>Human–Computer Interaction (HCI), Human–AI Interaction, and Generative UI (GenUI)</strong>. If you are recruiting PhD students or see a potential research fit, I would love to connect—please <a href="mailto:gecm@umich.edu">get in touch</a>.</p>
 </aside>
 
-My research explored how interaction feedback could improve AI-generated interfaces and support people and web agents. At Purdue University, I worked with **Dr. Jason Wu** on using interaction traces and feedback to improve generative UIs, contributing to **RELIEF**. I also worked with **Dr. Yue Jiang and Dr. Ben Greenman** at the University of Utah on detecting accessibility navigation failures, and with **Prof. Honglak Lee** at the University of Michigan on adapting web agents to evolving websites.
+I am a co-first author of **[Haldir](/a11yltlnav/)**, a paper accepted to **CHI 2027**. At the University of Utah, I worked with **Dr. Yue Jiang** and **Dr. Ben Greenman** to develop Haldir, a tool that uses temporal logic to detect navigation barriers for blind and low-vision users. At Purdue University, I worked with **Dr. Jason Wu** on **RELIEF**, using interaction traces and user feedback to improve AI-generated interfaces. At the University of Michigan, I worked with **Prof. Honglak Lee** on helping web agents adapt to changes in websites.
 
 [CV (PDF)](/files/Chenming_Ge_CV.pdf) · [Email](mailto:gecm@umich.edu)
 
